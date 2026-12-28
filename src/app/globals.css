@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+
+  /* Deep Cypress / Emerald-Slate Anchor Scale (replaces navy) */
+  --color-forest-950: #071a16;
+  --color-forest-900: #0d2b24;
+  --color-forest-800: #134137;
+  --color-forest-700: #1a594b;
+  --color-forest-600: #0f766e;
+  --color-forest-500: #149686;
+  --color-forest-400: #2dd4bf;
+  --color-forest-300: #5eead4;
+  --color-forest-200: #b8e3d9;
+  --color-forest-100: #dff4ee;
+  --color-forest-50: #edf7f4;
+
+  /* Warm California Terracotta / Coral CTA Accent Scale (replaces amber-gold) */
+  --color-coral-700: #a63218;
+  --color-coral-600: #c43e20;
+  --color-coral-500: #e05232;
+  --color-coral-400: #f27457;
+  --color-coral-300: #fba38d;
+  --color-coral-200: #fbd0c4;
+  --color-coral-100: #ffede8;
+  --color-coral-50: #fff5f2;
+
+  /* Crisp Warm Stone Neutrals */
+  --color-stone-bg: #f9faf8;
+  --color-sage-strip: #f1f5f3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f9faf8;
+  color: #1c2421;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+/*
+ * Active body link styling:
+ * Permanently underlined with vibrant popup terracotta color + soft highlight lift on hover/focus/active
+ */
+.body-link {
+  color: #0f766e;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #149686;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 4px;
+  padding: 1px 4px;
+  margin: 0 -2px;
+  transition: color 0.2s ease, background-color 0.2s ease, text-decoration-color 0.2s ease, box-shadow 0.2s ease;
+  display: inline;
+}
+
+.body-link:hover,
+.body-link:focus-visible,
+.body-link:active {
+  color: #c43e20;
+  background-color: #ffede8;
+  text-decoration-color: #e05232;
+  box-shadow: 0 2px 8px rgba(224, 82, 50, 0.22);
+}
+
+/* External link variant on body copy */
+.body-link-external {
+  color: #1a594b;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #2dd4bf;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin: 0 -2px;
+  transition: color 0.2s ease, background-color 0.2s ease, text-decoration-color 0.2s ease, box-shadow 0.2s ease;
+  display: inline;
+}
+
+.body-link-external:hover,
+.body-link-external:focus-visible,
+.body-link-external:active {
+  color: #a63218;
+  background-color: #ffede8;
+  text-decoration-color: #e05232;
+  box-shadow: 0 2px 8px rgba(224, 82, 50, 0.24);
+}
+
+/* Dark surface body link variant */
+.body-link-dark {
+  color: #5eead4;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #2dd4bf;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 4px;
+  padding: 1px 4px;
+  transition: color 0.2s ease, background-color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.body-link-dark:hover,
+.body-link-dark:focus-visible {
+  color: #ffffff;
+  background-color: rgba(224, 82, 50, 0.35);
+  text-decoration-color: #fba38d;
+}
+
+/* Smooth scroll-reveal animation utilities */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.97);
+    box-shadow: 0 0 0 0 rgba(224, 82, 50, 0.55);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px rgba(224, 82, 50, 0);
+  }
+  100% {
+    transform: scale(0.97);
+    box-shadow: 0 0 0 0 rgba(224, 82, 50, 0);
+  }
+}
+
+.cta-pulse {
+  animation: pulseRing 2.6s infinite;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hidden,
+  .reveal-visible,
+  .cta-pulse,
+  .animate-float-slow {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
