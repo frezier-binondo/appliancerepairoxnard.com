@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Phone, AlertTriangle, CheckCircle2, Wrench } from "lucide-react";
+import { Phone, AlertTriangle, CheckCircle2, Wrench, MapPin, ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { SERVICES, getServiceBySlug } from "@/data/services";
+import { LOCATIONS } from "@/data/locations";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -244,6 +245,39 @@ export default async function ServiceDetailPage({
                 whenToCall={service.whenToCall}
                 whatToHaveReady={service.whatToHaveReady}
               />
+            </Reveal>
+
+            {/* City-Service Silo Links (Connect Parent Service to All 5 Nearby City Pages) */}
+            <Reveal>
+              <section className="rounded-2xl border border-forest-200 bg-forest-50/75 p-6 shadow-xs sm:p-8">
+                <span className="inline-block rounded-full bg-forest-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest-700">
+                  Nearby Ventura County Coverage
+                </span>
+                <h2 className="mt-3 font-heading text-xl font-extrabold text-forest-950 sm:text-2xl">
+                  {service.name} Across 5 Nearby Cities
+                </h2>
+                <p className="mt-1.5 text-sm text-slate-600">
+                  Outside Oxnard? Select your city below for dedicated local {service.shortName.toLowerCase()}{" "}
+                  diagnostics, neighborhood notes, and route details.
+                </p>
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {LOCATIONS.map((loc) => (
+                    <Link
+                      key={loc.slug}
+                      href={`/locations/${loc.slug}/${service.slug}`}
+                      className="flex items-center justify-between rounded-xl border border-forest-200/80 bg-white px-4 py-3 text-sm font-bold text-forest-900 transition-all hover:border-coral-400 hover:text-coral-600 hover:shadow-xs"
+                    >
+                      <span className="flex items-center gap-2">
+                        <MapPin className="h-4 w-4 shrink-0 text-coral-500" />
+                        <span>
+                          {service.shortName} in {loc.city}
+                        </span>
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+              </section>
             </Reveal>
 
             {/* Brands Box */}

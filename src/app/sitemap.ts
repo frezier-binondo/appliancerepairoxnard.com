@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { SERVICES } from "@/data/services";
 import { LOCATIONS } from "@/data/locations";
+import { ALL_CITY_SERVICES } from "@/data/location-services";
 import { BLOG_POSTS } from "@/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -61,6 +62,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const cityServicePages: MetadataRoute.Sitemap = ALL_CITY_SERVICES.map((entry) => ({
+    url: `${base}/locations/${entry.citySlug}/${entry.serviceSlug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
   const blogPages: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
     url: `${base}/blog/${post.slug}`,
     lastModified: new Date(post.publishedDate),
@@ -68,5 +76,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...corePages, ...servicePages, ...locationPages, ...blogPages];
+  return [...corePages, ...servicePages, ...locationPages, ...cityServicePages, ...blogPages];
 }

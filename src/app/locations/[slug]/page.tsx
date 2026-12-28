@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Phone, MapPin, Navigation, CheckCircle2, Wrench } from "lucide-react";
+import { Phone, MapPin, Navigation, CheckCircle2, Wrench, ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { LOCATIONS, getLocationBySlug } from "@/data/locations";
+import { getServiceBySlug } from "@/data/services";
+import { getCityServicesByCity } from "@/data/location-services";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -54,6 +56,8 @@ export default async function LocationDetailPage({
   if (!loc) {
     notFound();
   }
+
+  const cityServices = getCityServicesByCity(loc.slug);
 
   const localSchema = {
     "@context": "https://schema.org",
@@ -200,6 +204,68 @@ export default async function LocationDetailPage({
                   ))}
                 </div>
               </div>
+            </Reveal>
+
+            {/* All 9 Dedicated Services in This City */}
+            <Reveal>
+              <section className="rounded-3xl border border-forest-200 bg-forest-50/70 p-6 shadow-xs sm:p-8">
+                <span className="inline-block rounded-full bg-forest-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest-700">
+                  9 Dedicated {loc.city} Service Pages
+                </span>
+                <h2 className="mt-3 font-heading text-2xl font-extrabold text-forest-950 sm:text-3xl">
+                  Appliance Repair Services Available in {loc.city}, {loc.state}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                  Select an appliance below for {loc.city}-specific diagnostics, local field
+                  examples, neighborhood coverage, and caller preparation checklists.
+                </p>
+
+                <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {cityServices.map((entry) => {
+                    const svc = getServiceBySlug(entry.serviceSlug);
+                    if (!svc) return null;
+                    return (
+                      <article
+                        key={entry.serviceSlug}
+                        className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-forest-500/50 hover:shadow-md"
+                      >
+                        <div className="relative h-36 w-full overflow-hidden bg-forest-950">
+                          <Image
+                            src={svc.heroImage}
+                            alt={`${svc.name} in ${loc.city}, CA`}
+                            fill
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 22vw"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/30 to-transparent" />
+                          <div className="absolute inset-x-0 bottom-0 p-3.5">
+                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-coral-300">
+                              {loc.city}, {loc.state}
+                            </span>
+                            <h3 className="font-heading text-base font-extrabold text-white">
+                              {svc.name}
+                            </h3>
+                          </div>
+                        </div>
+                        <div className="flex flex-1 flex-col justify-between p-4">
+                          <p className="text-xs leading-relaxed text-slate-600">
+                            {entry.cardSnippet}
+                          </p>
+                          <div className="mt-4 pt-2 border-t border-slate-100">
+                            <Link
+                              href={`/locations/${loc.slug}/${svc.slug}`}
+                              className="body-link text-xs"
+                            >
+                              {svc.shortName} Repair in {loc.city}{" "}
+                              <ArrowRight className="ml-0.5 inline h-3 w-3 align-text-bottom" />
+                            </Link>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
             </Reveal>
 
             {/* Deep Localized Editorial Sections */}
